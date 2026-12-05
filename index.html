@@ -1,340 +1,73 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>دليل هلا للزائرين - تحميل التطبيق الرسمي</title>
-    <style>
-        :root { 
-            --primary: #1b4332; 
-            --primary-light: #2d6a4f; 
-            --gold: #d4a373; 
-            --bg: #f4f7f5; 
-            --card: #ffffff; 
-            --text: #1e293b; 
-            --muted: #475569; 
-        } 
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-            font-family: Tahoma, Arial, sans-serif; 
-        } 
-        body { 
-            background: var(--bg); 
-            color: var(--text); 
-            min-height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: flex-start; 
-            padding: 20px; 
-        } 
-        .container { 
-            background: var(--card); 
-            max-width: 600px; 
-            width: 100%; 
-            border-radius: 24px; 
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1); 
-            text-align: center; 
-            overflow: hidden; 
-            border-bottom: 6px solid var(--primary); 
-        } 
-        .main-poster-img { 
-            width: 100%; 
-            height: auto; 
-            display: block; 
-            border-bottom: 4px solid var(--gold); 
-        } 
-        .content-body { 
-            padding: 24px; 
-        } 
-        .badge { 
-            display: inline-block; 
-            background: #dcfce7; 
-            color: #166534; 
-            padding: 8px 20px; 
-            border-radius: 999px; 
-            font-size: 14px; 
-            font-weight: bold; 
-            margin-top: 10px; 
-            margin-bottom: 16px; 
-        } 
-        .mowkeb-header { 
-            display: none; 
-            font-size: 22px; 
-            font-weight: bold; 
-            color: #000; 
-            margin-bottom: 16px; 
-            border-bottom: 2px dashed #000; 
-            padding-bottom: 10px; 
-        } 
-        h1 { 
-            color: var(--primary); 
-            font-size: 28px; 
-            margin-bottom: 8px; 
-        } 
-        .subtitle { 
-            color: var(--muted); 
-            font-size: 15px; 
-            line-height: 1.6; 
-            margin-bottom: 24px; 
-        } 
-        .langs { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            gap: 6px; 
-            margin-bottom: 24px; 
-        } 
-        .lang-pill { 
-            background: #f1f5f9; 
-            color: #334155; 
-            padding: 5px 12px; 
-            border-radius: 8px; 
-            font-size: 12px; 
-            font-weight: bold; 
-        } 
-        .download-btn { 
-            display: block; 
-            width: 100%; 
-            background: linear-gradient(90deg, #1b4332, #2d6a4f); 
-            color: #ffffff; 
-            text-decoration: none; 
-            padding: 18px 24px; 
-            border-radius: 16px; 
-            font-size: 20px; 
-            font-weight: bold; 
-            box-shadow: 0 10px 25px rgba(27, 67, 50, 0.25); 
-            transition: transform 0.2s ease, box-shadow 0.2s ease; 
-            margin-bottom: 12px; 
-        } 
-        .download-btn:hover { 
-            transform: translateY(-2px); 
-            box-shadow: 0 14px 30px rgba(27, 67, 50, 0.35); 
-        } 
-        .file-meta { 
-            font-size: 13px; 
-            color: var(--muted); 
-            margin-bottom: 24px; 
-        } 
-        .features { 
-            text-align: right; 
-            background: #f8fafc; 
-            border-radius: 16px; 
-            padding: 18px; 
-            margin-bottom: 24px; 
-            border: 1px solid #e2e8f0; 
-        } 
-        .features h3 { 
-            color: var(--primary); 
-            font-size: 16px; 
-            margin-bottom: 10px; 
-        } 
-        .features ul { 
-            list-style: none; 
-            font-size: 14px; 
-            color: #334155; 
-            line-height: 1.9; 
-        } 
-        .features ul li::before { 
-            content: "✔ "; 
-            color: #16a34a; 
-            font-weight: bold; 
-        } 
-        .qr-section { 
-            background: #fffbeb; 
-            border: 2px dashed #d4a373; 
-            border-radius: 18px; 
-            padding: 20px; 
-            margin-bottom: 20px; 
-        } 
-        .qr-section h3 { 
-            color: #92400e; 
-            font-size: 16px; 
-            margin-bottom: 12px; 
-        } 
-        #qrImage { 
-            width: 240px; 
-            height: 240px; 
-            background: #fff; 
-            padding: 10px; 
-            border-radius: 12px; 
-            border: 1px solid #e5e7eb; 
-            margin-bottom: 12px; 
-            image-rendering: crisp-edges;
-        } 
-        .print-btn { 
-            background: #92400e; 
-            color: #fff; 
-            border: none; 
-            padding: 12px 24px; 
-            border-radius: 10px; 
-            font-size: 15px; 
-            font-weight: bold; 
-            cursor: pointer; 
-        } 
-        .note { 
-            font-size: 12px; 
-            color: #475569; 
-            background: #f1f5f9; 
-            padding: 12px; 
-            border-radius: 12px; 
-            line-height: 1.6; 
-            margin-bottom: 16px; 
-        } 
-        .footer { 
-            font-size: 13px; 
-            color: var(--primary); 
-            font-weight: bold; 
-        } 
-        @page {
-            size: A4 portrait;
-            margin: 10mm;
-        }
-        @media print { 
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            html, body { 
-                background: #fff !important; 
-                padding: 0 !important; 
-                margin: 0 !important;
-                width: 100% !important;
-                height: 100% !important;
-            } 
-            .container { 
-                box-shadow: none !important; 
-                border: 4px solid #000 !important; 
-                max-width: 100% !important; 
-                width: 100% !important; 
-                border-radius: 0px !important; 
-                page-break-inside: avoid;
-                break-inside: avoid;
-            } 
-            .content-body { 
-                padding: 20px 25px !important; 
-            } 
-            .main-poster-img { 
-                display: block !important; 
-                max-height: 240px !important;
-                object-fit: cover !important;
-                border-bottom: 4px solid #000 !important; 
-            } 
-            .badge, .download-btn, .features, .note, .print-btn, .file-meta, .langs { 
-                display: none !important; 
-            } 
-            .mowkeb-header { 
-                display: block !important; 
-                margin-top: 6px;
-            } 
-            .qr-section { 
-                border: none !important; 
-                background: #fff !important; 
-                padding: 0 !important; 
-                margin: 18px 0 !important; 
-            } 
-            .qr-section h3 { 
-                color: #000 !important; 
-                font-size: 22px !important; 
-                margin-bottom: 14px !important; 
-                font-weight: bold !important; 
-            } 
-            #qrImage { 
-                width: 390px !important; 
-                height: 390px !important; 
-                padding: 12px !important;
-                border: 4px solid #000 !important; 
-                border-radius: 16px !important;
-            } 
-            h1 { 
-                font-size: 38px !important; 
-                color: #000 !important; 
-                margin-bottom: 6px !important;
-            } 
-            .subtitle { 
-                font-size: 18px !important; 
-                color: #000 !important; 
-                margin-bottom: 16px !important; 
-            } 
-            .footer { 
-                font-size: 15px !important; 
-                color: #000 !important; 
-                margin-top: 14px !important; 
-                padding-top: 10px !important;
-                border-top: 1px solid #000 !important;
-            } 
-        } 
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يا حسين - رفيقك في المسير إلى كربلاء</title>
+<style>
+  body { font-family: Tahoma, Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 16px; color: #1b2631; }
+  .card { max-width: 540px; margin: 10px auto; background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); text-align: center; }
+  .top-bar { font-size: 13px; color: #1b4332; font-weight: bold; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; }
+  .badge { display: inline-block; background: #d8f3dc; color: #1b4332; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+  h1 { color: #1b4332; font-size: 28px; margin: 12px 0 6px; }
+  .sub { color: #4a5568; font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+  .langs { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .langs button { background: #edf2f7; border: none; padding: 7px 14px; border-radius: 10px; cursor: pointer; font-weight: bold; color: #2d3748; }
+  .langs button.active { background: #1b4332; color: #fff; }
+  .dl-btn { display: block; background: #1b4332; color: #fff; text-decoration: none; padding: 15px; border-radius: 14px; font-size: 17px; font-weight: bold; margin: 10px 0; }
+  .dl-btn:hover { background: #2d6a4f; }
+  .meta { font-size: 12px; color: #718096; margin-bottom: 18px; }
+  .features { text-align: start; background: #f8fafc; border-radius: 14px; padding: 16px; border: 1px solid #e2e8f0; }
+  .features h3 { margin: 0 0 10px; font-size: 15px; color: #1b4332; }
+  .features ul { list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 1.9; color: #2d3748; }
+  .dedication { margin-top: 16px; background: #fffbeb; border: 1px solid #f6e05e; border-radius: 12px; padding: 10px; font-size: 12px; color: #744210; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <img class="main-poster-img" src="bg.jpg" alt="طريق يا حسين" />
-        <div class="content-body">
-            <div class="mowkeb-header">اسم الموكب: ............................................................</div>
-            <span class="badge">النسخة الرسمية المجانية v1.0 — يعمل بدون إنترنت</span>
-            <h1>دليل هلا للزائرين</h1>
-            <p class="subtitle">رفيقك الذكي في طريق «يا حسين» نحو كربلاء المقدسة — خرائط، مواكب، مفقودات، أدعية وزيارات، واتجاه القبلة</p>
-            <div class="langs">
-                <span class="lang-pill">العربية</span>
-                <span class="lang-pill">فارسی</span>
-                <span class="lang-pill">English</span>
-                <span class="lang-pill">Türkçe</span>
-                <span class="lang-pill">كوردي</span>
-                <span class="lang-pill">Azərbaycanca</span>
-                <span class="lang-pill">اردو</span>
-            </div>
-            <a id="apkLink" class="download-btn" href="#">⬇ تحميل التطبيق مباشرة (Android)</a>
-            <div class="file-meta">الإصدار: 1.0 | الصيغة: APK | مجاني بالكامل</div>
-            <div class="features">
-                <h3>أبرز خدمات التطبيق:</h3>
-                <ul>
-                    <li>خريطة العراق أوفلاين + مسارات الطرق والمشاة الدقيقة</li>
-                    <li>دليل المواكب الحسينية والبحث الفوري حسب الأقرب إليك</li>
-                    <li>منظومة التائهين والمفقودات مع تنبيهات فورية</li>
-                    <li>الزيارات والأدعية كاملة مع عدّاد الركعات عبر مستشعر القرب</li>
-                    <li>بوصلة اتجاه القبلة وأوقات الصلاة الجعفرية بدون إنترنت</li>
-                </ul>
-            </div>
-            <div class="qr-section">
-                <h3>امسح الباركود بكاميرا الهاتف للتحميل الفوري</h3>
-                <img id="qrImage" alt="QR Code دليل هلا للزائرين" /><br />
-                <button class="print-btn" onclick="window.print()">🖨 طباعة ملصق الباركود للمواكب</button>
-            </div>
-            <div class="note">
-                <strong>ملاحظة التثبيت:</strong> بعد اكتمال التحميل، افتح الملف واضغط على <strong>«تثبيت»</strong>. إذا ظهرت رسالة من المتصفح، اختر <strong>«السماح من هذا المصدر»</strong> لإتمام التثبيت بأمان.
-            </div>
-            <div class="footer">إهداء لخدمة زوار سيد الشهداء (عليه السلام) — تصميم: صفاء أبو تنك المطيري</div>
-        </div>
-    </div>
-
-    <script>
-        (function () { 
-            var p1 = "ht" + "tps:/";
-            var p2 = "/git" + "hub.co" + "m/";
-            var user = "safaaabdulrahman66-bot"; 
-            var repo = "HalaVisitor"; 
-            var tag = "v1.0"; 
-            var file = "com.hala.visitorguide.apk"; 
-            
-            var downloadUrl = p1 + p2 + user + "/" + repo + "/releases/download/" + tag + "/" + file; 
-            document.getElementById("apkLink").href = downloadUrl; 
-            
-            var rawHref = window.location.href;
-            var pageUrl = rawHref.split("#")[0].split("?")[0]; 
-            if (pageUrl.indexOf("file://") === 0) {
-                var g1 = "/safaaabdulrahman66-bot";
-                var g2 = ".git" + "hub.i" + "o/";
-                pageUrl = p1 + g1 + g2 + repo + "/";
-            }
-            
-            var q1 = "/api.qr" + "server.co" + "m/v1/create-qr-code/";
-            var qrHost = p1 + q1;
-            var qrApi = qrHost + "?size=1000x1000&ecc=H&margin=2&format=png&data=" + encodeURIComponent(pageUrl); 
-            
-            document.getElementById("qrImage").src = qrApi; 
-        })();
-    </script>
+<div class="card">
+  <div class="top-bar" id="tTop">طريق يا حسين</div>
+  <div class="badge" id="tBadge">النسخة الرسمية المجانية v2.0 — يعمل بدون إنترنت</div>
+  <h1 id="tTitle">يا حسين</h1>
+  <div class="sub" id="tSub">رفيقك في المسير إلى كربلاء — خرائط، مواكب، مفقودات، أدعية وزيارات، وطوارئ وإسعافات أولية</div>
+  <div class="langs">
+    <button class="active" onclick="setLang('ar', this)">العربية</button>
+    <button onclick="setLang('fa', this)">فارسی</button>
+    <button onclick="setLang('ku', this)">کوردی</button>
+    <button onclick="setLang('en', this)">English</button>
+  </div>
+  <a href="https://github.com/safaaabdulrahman66-bot/HalaVisitor/releases/download/v2.0/YaHussein_v2.0_Signed.apk" class="dl-btn" id="tDl" download>⬇ تحميل التطبيق مباشرة (Android)</a>
+  <div class="meta" id="tMeta">الإصدار: 2.0 | الصيغة: APK | مجاني بالكامل وبدون إنترنت</div>
+  <div class="features">
+    <h3 id="tFeatTitle">أبرز خدمات التطبيق:</h3>
+    <ul id="tFeatList">
+      <li>✔ حساب المسافة الفورية للمرقد الشريف وعداد الخطوات الفعلي ودليل التائهين</li>
+      <li>✔ دليل المواكب الحسينية والخدمات حسب الأقرب إليك دون إنترنت</li>
+      <li>✔ منظومة المفقودات والتائهين مع بطاقة التعريف ونداء الاستغاثة الفوري</li>
+      <li>✔ الزيارات والأدعية كاملة مع عداد الركعات تحت التربة وبوصلة القبلة</li>
+      <li>✔ الدليل الإرشادي للطوارئ والإسعافات الأولية الميدانية دون إنترنت</li>
+    </ul>
+  </div>
+  <div class="dedication" id="tDed">🤍 إهداء: إلى أرواح الشهداء وأرواح أمواتنا وأموات الزائرين .. ونسألكم الدعاء<br><b>مصمم البرنامج : صفاء أبو تنك المطيري</b></div>
+</div>
+<script>
+const d = {
+  ar: { dir:'rtl', top:'طريق يا حسين', badge:'النسخة الرسمية المجانية v2.0 — يعمل بدون إنترنت', title:'يا حسين', sub:'رفيقك في المسير إلى كربلاء — خرائط، مواكب، مفقودات، أدعية وزيارات، وطوارئ وإسعافات أولية', dl:'⬇ تحميل التطبيق مباشرة (Android)', meta:'الإصدار: 2.0 | الصيغة: APK | مجاني بالكامل وبدون إنترنت', ft:'أبرز خدمات التطبيق:', fl:['✔ حساب المسافة الفورية للمرقد الشريف وعداد الخطوات الفعلي ودليل التائهين','✔ دليل المواكب الحسينية والخدمات حسب الأقرب إليك دون إنترنت','✔ منظومة المفقودات والتائهين مع بطاقة التعريف ونداء الاستغاثة الفوري','✔ الزيارات والأدعية كاملة مع عداد الركعات تحت التربة وبوصلة القبلة','✔ الدليل الإرشادي للطوارئ والإسعافات الأولية الميدانية دون إنترنت'], ded:'🤍 إهداء: إلى أرواح الشهداء وأرواح أمواتنا وأموات الزائرين .. ونسألكم الدعاء<br><b>مصمم البرنامج : صفاء أبو تنك المطيري</b>' },
+  fa: { dir:'rtl', top:'مسیر یا حسین', badge:'نسخه رسمی رایگان v2.0 — بدون نیاز به اینترنت', title:'یا حسین', sub:'همراه شما در پیاده‌روی کربلا — نقشه، موکب‌ها، گمشدگان، ادعیه و زیارات، و امداد و اورژانس', dl:'⬇ دانلود مستقیم برنامه (Android)', meta:'نسخه: 2.0 | فرمت: APK | کاملاً رایگان و آفلاین', ft:'برجسته‌ترین امکانات برنامه:', fl:['✔ محاسبه لحظه‌ای فاصله تا حرم مطهر، گام‌شمار واقعی و راهنمای گمشدگان','✔ راهنمای موکب‌ها و خدمات نزدیک به شما بدون اینترنت','✔ سامانه گمشدگان با کارت شناسایی و درخواست کمک فوری','✔ زیارات و ادعیه کامل با رکعت‌شمار زیر مهر و قبله‌نما','✔ راهنمای اورژانس و کمک‌های اولیه میدانی بدون اینترنت'], ded:'🤍 تقدیم به روح شهدا و درگذشتگان ما و زائران .. التماس دعا<br><b>طراح برنامه: صفاء ابوتنک المطیری</b>' },
+  ku: { dir:'rtl', top:'ڕێگای یا حسێن', badge:'وەشانی فەرمی بێبەرامبەر v2.0 — بێ ئینتەرنێت کاردەکات', title:'یا حسێن', sub:'هاوڕێت لە ڕێپێوان بەرەو کەربەلا — نەخشە، مەوکیب، ونبووان، دوعا و زیارەت، و فریاگوزاری', dl:'⬇ داگرتنی ڕاستەوخۆی بەرنامە (Android)', meta:'وەشان: 2.0 | جۆر: APK | بێبەرامبەر و بێ ئینتەرنێت', ft:'گرنگترین خزمەتگوزارییەکان:', fl:['✔ هەژمارکردنی دووری مەرقەد و ژمێرەری هەنگاو و ڕێبەری ونبووان','✔ ڕێبەری مەوکیب و خزمەتگوزارییە نزیکەکان بێ ئینتەرنێت','✔ سیستەمی ونبووان لەگەڵ کارتی ناساندن و بانگەوازی فریاکەوتن','✔ زیارەت و دوعاکان بە تەواوی لەگەڵ ژمێرەری ڕکات و قیبلەنما','✔ ڕێنمایی فریاگوزاری سەرەتایی مەیدانی بێ ئینتەرنێت'], ded:'🤍 پێشکەشە بە ڕۆحی شەهیدان و کۆچکردووانمان و کۆچکردووانی سەردانیکەران .. داوای دوعاتان لێدەکەین<br><b>دیزاینەری بەرنامە: صەفا ئەبو تەنک ئەلموتەیری</b>' },
+  en: { dir:'ltr', top:'Ya Hussein Path', badge:'Official Free Version v2.0 — Works Offline', title:'Ya Hussein', sub:'Your companion on the walk to Karbala — Maps, Mawakib, Lost & Found, Prayers & Ziyarat, and Field First Aid', dl:'⬇ Direct Download (Android)', meta:'Version: 2.0 | Format: APK | 100% Free & Offline', ft:'Key App Features:', fl:['✔ Live distance to Holy Shrine, real step counter, and Where Am I guide','✔ Offline Mawakib and services directory sorted by nearest distance','✔ Lost & Found system with emergency ID card and offline SOS','✔ Complete Ziyarat & Duas, under-Turbah rakat counter, and offline Qibla','✔ Field emergency and first aid guide working 100% offline'], ded:'🤍 Dedication: To the souls of the martyrs and our departed loved ones.. We ask for your prayers<br><b>Program Designer: Safaa Abu Tank Al-Mutairi</b>' }
+};
+function setLang(l, btn) {
+  const t = d[l]; document.documentElement.dir = t.dir;
+  document.querySelectorAll('.langs button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tTop').innerText = t.top; document.getElementById('tBadge').innerText = t.badge;
+  document.getElementById('tTitle').innerText = t.title; document.getElementById('tSub').innerText = t.sub;
+  document.getElementById('tDl').innerText = t.dl; document.getElementById('tMeta').innerText = t.meta;
+  document.getElementById('tFeatTitle').innerText = t.ft;
+  document.getElementById('tFeatList').innerHTML = t.fl.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('tDed').innerHTML = t.ded;
+}
+</script>
 </body>
 </html>
+
