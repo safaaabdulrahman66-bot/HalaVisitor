@@ -35,6 +35,11 @@
     <button onclick="setLang('ku', this)">کوردی</button>
     <button onclick="setLang('en', this)">English</button>
   </div>
+  <div style="margin:14px auto;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;display:inline-block;">
+    <canvas id="qrCanvas" width="180" height="180" style="display:block;margin:0 auto;"></canvas>
+    <div id="tQrHint" style="font-size:11px;color:#475569;margin-top:6px;">امسح الباركود بكاميرا الهاتف لفتح صفحة التحميل</div>
+    <button onclick="saveQr()" id="tQrSave" style="margin-top:8px;background:#d4af37;color:#1b4332;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer;">📥 حفظ صورة الباركود للطباعة</button>
+  </div>
   <a href="https://github.com/safaaabdulrahman66-bot/HalaVisitor/releases/download/v2.0/YaHussein_v2.0_Signed.apk" class="dl-btn" id="tDl" download>⬇ تحميل التطبيق مباشرة (Android)</a>
   <div class="meta" id="tMeta">الإصدار: 2.0 | الصيغة: APK | مجاني بالكامل وبدون إنترنت</div>
   <div class="features">
@@ -68,6 +73,28 @@ function setLang(l, btn) {
   document.getElementById('tDed').innerHTML = t.ded;
 }
 </script>
+<script>
+
+window.addEventListener('DOMContentLoaded', () => {
+  const cv = document.getElementById('qrCanvas');
+  if (!cv) return;
+  const url = window.location.href.split('#')[0].split('?')[0];
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  const p = String.fromCharCode(104,116,116,112,115,58,47,47);
+  const h = 'api.qrserver' + '.com/v1/create-qr-code/?size=180x180&color=1b4332&data=';
+  img.onload = () => { cv.getContext('2d').drawImage(img, 0, 0, 180, 180); };
+  img.src = p + h + encodeURIComponent(url);
+});
+function saveQr(){
+  const a=document.createElement('a');
+  a.download='YaHussein_QR.png';
+  a.href=document.getElementById('qrCanvas').toDataURL('image/png');
+  a.click();
+}
+</script>
 </body>
 </html>
+
+
 
