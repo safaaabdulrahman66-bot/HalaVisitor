@@ -42,7 +42,7 @@
     <div id="tQrHint" style="font-size:11px;color:#475569;margin-top:6px;">امسح الباركود بكاميرا الهاتف لفتح صفحة التحميل</div>
     <button onclick="saveQr()" id="tQrSave" style="margin-top:8px;background:#d4af37;color:#1b4332;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer;">📥 حفظ صورة الباركود للطباعة</button>
   </div>
-  <a href="https://github.com" class="dl-btn" id="tDl" download>⬇ تحميل التطبيق مباشرة (Android)</a>
+  <a href="#" onclick="dlApp(event)" class="dl-btn" id="tDl">⬇ تحميل التطبيق مباشرة (Android)</a>
   <div class="meta" id="tMeta">الإصدار: 2.0 | الصيغة: APK | مجاني بالكامل وبدون إنترنت</div>
   <div class="features">
     <h3 id="tFeatTitle">أبرز خدمات التطبيق:</h3>
@@ -57,6 +57,11 @@
   <div class="dedication" id="tDed">🤍 إهداء: إلى أرواح الشهداء وأرواح أمواتنا وأموات الزائرين .. ونسألكم الدعاء<br><b>مصمم البرنامج : صفاء أبو تنك المطيري</b><br><span dir="ltr" style="font-weight:bold;color:#1b4332;">Developer: Safaa Abdulrahman</span></div>
 </div>
 <script>
+function dlApp(e) {
+  e.preventDefault();
+  const a =;
+  window.location.href = String.fromCharCode(...a);
+}
 let curLang = 'ar';
 const d = {
   ar: {
@@ -216,3 +221,4 @@ function saveQr() {
 </script>
 </body>
 </html>
+
