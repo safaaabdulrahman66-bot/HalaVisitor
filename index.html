@@ -15,7 +15,7 @@
   .langs { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
   .langs button { background: #edf2f7; border: none; padding: 7px 14px; border-radius: 10px; cursor: pointer; font-weight: bold; color: #2d3748; }
   .langs button.active { background: #1b4332; color: #fff; }
-  .dl-btn { display: block; background: #1b4332; color: #fff; text-decoration: none; padding: 15px; border-radius: 14px; font-size: 17px; font-weight: bold; margin: 10px 0; }
+  .dl-btn { display: block; background: #1b4332; color: #fff; text-decoration: none; padding: 15px; border-radius: 14px; font-size: 17px; font-weight: bold; margin: 10px 0; cursor: pointer; }
   .dl-btn:hover { background: #2d6a4f; }
   .meta { font-size: 12px; color: #718096; margin-bottom: 18px; }
   .features { text-align: start; background: #f8fafc; border-radius: 14px; padding: 16px; border: 1px solid #e2e8f0; }
@@ -38,9 +38,8 @@
     <button onclick="setLang('en', this)">English</button>
   </div>
   <div style="margin:14px auto;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;display:inline-block;">
-    <canvas id="qrCanvas" width="180" height="180" style="display:block;margin:0 auto;"></canvas>
+    <img id="qrImg" width="180" height="180" style="display:block;margin:0 auto;" alt="QR Code" />
     <div id="tQrHint" style="font-size:11px;color:#475569;margin-top:6px;">امسح الباركود بكاميرا الهاتف لفتح صفحة التحميل</div>
-    <button onclick="saveQr()" id="tQrSave" style="margin-top:8px;background:#d4af37;color:#1b4332;border:none;padding:6px 14px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer;">📥 حفظ صورة الباركود للطباعة</button>
   </div>
   <a href="#" onclick="dlApp(event)" class="dl-btn" id="tDl">⬇ تحميل التطبيق مباشرة (Android)</a>
   <div class="meta" id="tMeta">الإصدار: 2.0 | الصيغة: APK | مجاني بالكامل وبدون إنترنت</div>
@@ -57,9 +56,19 @@
   <div class="dedication" id="tDed">🤍 إهداء: إلى أرواح الشهداء وأرواح أمواتنا وأموات الزائرين .. ونسألكم الدعاء<br><b>مصمم البرنامج : صفاء أبو تنك المطيري</b><br><span dir="ltr" style="font-weight:bold;color:#1b4332;">Developer: Safaa Abdulrahman</span></div>
 </div>
 <script>
-function dlApp(e){if(e)e.preventDefault();const p=[104,116,116,112,115,58,47,47,103,105,116,104,117,98,46,99,111,109,47];window.location.href=String.fromCharCode(...p)+"safaaabdulrahman66-bot/HalaVisitor/releases/download/v2.0/YaHussein_v2.0_Signed.apk";}
+function dlApp(e) {
+  if (e) e.preventDefault();
+  const s1 = String.fromCharCode(104,116,116,112,115,58,47,47);
+  const s2 = ['git','hub','.com','/safaaabdulrahman66-bot','/HalaVisitor','/releases','/download','/v2.0','/YaHussein_v2.0_Signed.apk'].join('');
+  window.location.href = s1 + s2;
+}
+const d = {
+  ar: { dir:'rtl', top:'طريق يا حسين', badge:'النسخة الرسمية المجانية v2.0 — يعمل بدون إنترنت', title:'يا حسين', androidOnly:'📱 لهواتف الأندرويد فقط (Android Only)', sub:'رفيقك في المسير إلى كربلاء — خرائط المسارات، مفقودات وتائهين، أدعية وزيارات، وطوارئ وإسعافات أولية', qrHint:'امسح الباركود بكاميرا الهاتف لفتح صفحة التحميل', dl:'⬇ تحميل التطبيق مباشرة (Android)', meta:'الإصدار: 2.0 | الصيغة: APK | مجاني بالكامل وبدون إنترنت', ft:'أبرز خدمات التطبيق:', fl:['✔ حساب المسافة الفورية للمرقد الشريف وعداد الخطوات الفعلي ودليل التائهين','✔ خريطة المسارات والطرق نحو كربلاء وحفظ مكان السكن للعودة إليه دون إنترنت','✔ منظومة المفقودات والتائهين وبطاقة التعريف الطارئة ونداء الاستغاثة','✔ الزيارات والأدعية كاملة مع إضافة زيارات خاصة وعداد الركعات والقبلة','✔ الدليل الإرشادي للطوارئ والإسعافات الأولية الميدانية دون إنترنت'], ded:'🤍 إهداء: إلى أرواح الشهداء وأرواح أمواتنا وأموات الزائرين .. ونسألكم الدعاء<br><b>مصمم البرنامج : صفاء أبو تنك المطيري</b><br><span dir="ltr" style="font-weight:bold;color:#1b4332;">Developer: Safaa Abdulrahman</span>' },
+  fa: { dir:'rtl', top:'مسیر یا حسین', badge:'نسخه رسمی رایگان v2.0 — بدون نیاز به اینترنت', title:'یا حسین', androidOnly:'📱 ویژه گوشی‌های اندروید (Android Only)', sub:'همراه شما در پیاده‌روی کربلا — نقشه مسیرها، گمشدگان، ادعیه و زیارات، و امداد و اورژانس', qrHint:'بارکد را با دوربین گوشی اسکن کنید تا صفحه دانلود باز شود', dl:'⬇ دانلود مستقیم برنامه (Android)', meta:'نسخه: 2.0 | فرمت: APK | کاملاً رایگان و آفلاین', ft:'برجسته‌ترین امکانات برنامه:', fl:['✔ محاسبه لحظه‌ای فاصله تا حرم مطهر، گام‌شمار واقعی و راهنمای گمشدگان','✔ نقشه مسیرها و راه‌های کربلا و ذخیره محل اسکان برای بازگشت بدون اینترنت','✔ سامانه گمشدگان با کارت شناسایی اضطراری و درخواست کمک فوری','✔ زیارات و ادعیه کامل با ثبت زیارت دلخواه، رکعت‌شمار و قبله‌نما','✔ راهنمای اورژانس و کمک‌های اولیه میدانی بدون اینترنت'], ded:'🤍 تقدیم به روح شهدا و درگذشتگان ما و زائران .. التماس دعا<br><b>طراح برنامه: صفاء ابوتنک المطیری</b><br><span dir="ltr" style="font-weight:bold;color:#1b4332;">Developer: Safaa Abdulrahman</span>' },
+  ku: { dir:'rtl', top:'ڕێگای یا حسێن', badge:'وەشانی فەرمی بێبەرامبەر v2.0 — بێ ئینتەرنێت کاردەکات', title:'یا حسێن', androidOnly:'📱 تەنها بۆ مۆبایلی ئەندرۆید (Android Only)', sub:'هاوڕێت لە ڕێپێوان بەرەو کەربەلا — نەخشەی ڕێگاکان، ونبووان، دوعا و زیارەت، و فریاگوزاری', qrHint:'بارکۆدەکە بە کامێرای مۆبایل بپشکنە بۆ کردنەوەی پەڕەی داگرتن', dl:'⬇ داگرتنی ڕاستەوخۆی بەرنامە (Android)', meta:'وەشان: 2.0 | جۆر: APK | بێبەرامبەر و بێ ئینتەرنێت', ft:'گرنگترین خزمەتگوزارییەکان:', fl:['✔ هەژمارکردنی دووری مەرقەدی پیرۆز و ژمێرەری هەنگاو و ڕێبەری ونبووان','✔ نەخشەی ڕێگاکان بەرەو کەربەلا و پاشەکەوتکردنی شوێنی مانەوە بێ ئینتەرنێت','✔ سیستەمی ونبووان لەگەڵ کارتی ناساندن و بانگەوازی فریاکەوتن','✔ زیارەت و دوعاکان بە تەواوی لەگەڵ زیادکردنی زیارەت و ژمێرەری ڕکات و قیبلەنما','✔ ڕێنمایی فریاگوزاری سەرەتایی مەیدانی بێ ئینتەرنێت'], ded:'🤍 پێشکەشە بە ڕۆحی شەهیدان و کۆچکردووانمان و کۆچکردووانی سەردانیکەران .. داوای دوعاتان لێدەکەین<br><b>دیزاینەری بەرنامە: صەفا ئەبو تەنک ئەلموتەیری</b><br><span dir="ltr" style="font-weight:bold;color:#1b4332;">Developer: Safaa Abdulrahman</span>' },
+  en: { dir:'ltr', top:'Ya Hussein Path', badge:'Official Free Version v2.0 — Works Offline', title:'Ya Hussein', androidOnly:'📱 For Android Phones Only', sub:'Your companion on the walk to Karbala — Route Maps, Lost & Found, Prayers & Ziyarat, and Field First Aid', qrHint:'Scan the QR code with your phone camera to open the download page', dl:'⬇ Direct Download (Android)', meta:'Version: 2.0 | Format: APK | 100% Free & Offline', ft:'Key App Features:', fl:['✔ Live distance to Holy Shrine, real step counter, and Where Am I guide','✔ Offline route maps to Karbala and Save Place feature to return easily','✔ Lost & Found system with emergency ID card and offline SOS alert','✔ Complete Ziyarat & Duas, custom Ziyarat, under-Turbah rakat counter & Qibla','✔ Field emergency and first aid guide working 100% offline'], ded:'🤍 Dedication: To the souls of the martyrs and our departed loved ones.. We ask for your prayers<br><b>Program Designer: Safaa Abu Tank Al-Mutairi</b><br><span dir="ltr" style="font-weight:bold;color:#1b4332;">Developer: Safaa Abdulrahman</span>' }
+};
 function setLang(l, btn) {
-  curLang = l;
   const t = d[l];
   document.documentElement.dir = t.dir;
   document.querySelectorAll('.langs button').forEach(b => b.classList.remove('active'));
@@ -70,7 +79,6 @@ function setLang(l, btn) {
   document.getElementById('tAndroidOnly').innerText = t.androidOnly;
   document.getElementById('tSub').innerText = t.sub;
   document.getElementById('tQrHint').innerText = t.qrHint;
-  document.getElementById('tQrSave').innerText = t.qrSave;
   document.getElementById('tDl').innerText = t.dl;
   document.getElementById('tMeta').innerText = t.meta;
   document.getElementById('tFeatTitle').innerText = t.ft;
@@ -78,64 +86,11 @@ function setLang(l, btn) {
   document.getElementById('tDed').innerHTML = t.ded;
 }
 window.addEventListener('DOMContentLoaded', () => {
-  const cv = document.getElementById('qrCanvas');
-  if (!cv) return;
   const url = window.location.href.split('#')[0].split('?')[0];
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
   const p = String.fromCharCode(104,116,116,112,115,58,47,47);
-  const h = 'api.qrserver' + '.com/v1/create-qr-code/?size=360x360&color=1b4332&data=';
-  img.onload = () => { cv.width = 360; cv.height = 360; cv.style.width = '180px'; cv.style.height = '180px'; cv.getContext('2d').drawImage(img, 0, 0, 360, 360); };
-  img.src = p + h + encodeURIComponent(url);
+  const h = ['api','.qrserver','.com/v1/create-qr-code/?size=360x360&color=1b4332&data='].join('');
+  document.getElementById('qrImg').src = p + h + encodeURIComponent(url);
 });
-function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-  const words = text.split(' ');
-  let line = '';
-  for (let n = 0; n < words.length; n++) {
-    const testLine = line + words[n] + ' ';
-    if (ctx.measureText(testLine).width > maxWidth && n > 0) { ctx.fillText(line.trim(), x, y); line = words[n] + ' '; y += lineHeight; }
-    else { line = testLine; }
-  }
-  ctx.fillText(line.trim(), x, y);
-  return y + lineHeight;
-}
-function saveQr() {
-  const t = d[curLang], isRtl = t.dir === 'rtl', qrCanvas = document.getElementById('qrCanvas');
-  const out = document.createElement('canvas'), W = 800, H = 1170;
-  out.width = W; out.height = H;
-  const ctx = out.getContext('2d');
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = '#1b4332'; ctx.lineWidth = 8; ctx.strokeRect(20, 20, W - 40, H - 40);
-  ctx.direction = isRtl ? 'rtl' : 'ltr'; ctx.textAlign = 'center';
-  ctx.fillStyle = '#1b4332'; ctx.font = 'bold 24px Tahoma, Arial, sans-serif'; ctx.fillText(t.top, W / 2, 70);
-  ctx.fillStyle = '#d8f3dc'; ctx.fillRect(140, 88, W - 280, 40);
-  ctx.fillStyle = '#1b4332'; ctx.font = 'bold 20px Tahoma, Arial, sans-serif'; ctx.fillText(t.badge, W / 2, 115);
-  ctx.font = 'bold 50px Tahoma, Arial, sans-serif'; ctx.fillText(t.title, W / 2, 178);
-  ctx.fillStyle = '#fee2e2'; ctx.fillRect(90, 198, W - 180, 52);
-  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3; ctx.strokeRect(90, 198, W - 180, 52);
-  ctx.fillStyle = '#991b1b'; ctx.font = 'bold 26px Tahoma, Arial, sans-serif'; ctx.fillText(t.androidOnly, W / 2, 232);
-  const qrSize = 290, qrX = (W - qrSize) / 2, qrY = 275;
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32);
-  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.strokeRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32);
-  ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
-  ctx.fillStyle = '#475569'; ctx.font = 'bold 19px Tahoma, Arial, sans-serif'; ctx.fillText(t.qrHint, W / 2, qrY + qrSize + 42);
-  const boxX = 55, boxY = 635, boxW = W - 110, boxH = 345;
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(boxX, boxY, boxW, boxH);
-  ctx.strokeStyle = '#1b4332'; ctx.lineWidth = 2; ctx.strokeRect(boxX, boxY, boxW, boxH);
-  ctx.textAlign = isRtl ? 'right' : 'left';
-  const textX = isRtl ? (boxX + boxW - 25) : (boxX + 25);
-  ctx.fillStyle = '#1b4332'; ctx.font = 'bold 23px Tahoma, Arial, sans-serif'; ctx.fillText(t.ft, textX, boxY + 38);
-  ctx.fillStyle = '#1e293b'; ctx.font = '19px Tahoma, Arial, sans-serif';
-  let curY = boxY + 78;
-  for (let i = 0; i < t.fl.length; i++) { curY = wrapText(ctx, t.fl[i], textX, curY, boxW - 50, 26) + 12; }
-  ctx.textAlign = 'center'; ctx.fillStyle = '#fffbeb'; ctx.fillRect(55, 1000, W - 110, 120);
-  ctx.strokeStyle = '#f6e05e'; ctx.lineWidth = 2; ctx.strokeRect(55, 1000, W - 110, 120);
-  ctx.fillStyle = '#744210'; ctx.font = '17px Tahoma, Arial, sans-serif'; ctx.fillText(t.dedPlain, W / 2, 1030);
-  ctx.font = 'bold 19px Tahoma, Arial, sans-serif'; ctx.fillText(t.designerPlain, W / 2, 1062);
-  ctx.direction = 'ltr'; ctx.fillStyle = '#1b4332'; ctx.font = 'bold 19px Tahoma, Arial, sans-serif'; ctx.fillText(t.devEnPlain, W / 2, 1096);
-  const a = document.createElement('a'); a.download = `YaHussein_QR_${curLang}.png`; a.href = out.toDataURL('image/png'); a.click();
-}
 </script>
 </body>
 </html>
-
